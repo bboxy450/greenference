@@ -20,8 +20,12 @@ def cite(where, ids):
         if i not in src:
             errs.append(f"{where}: unknown source {i!r}")
 
-for i, f in enumerate(d["findings"]):
-    cite(f"finding {i + 1}", f["src"])
+for s in d["stats"]:
+    for i in s["src"]:
+        cite(f"stat {s['n']}", [i])
+for name, c in d["charts"].items():
+    cite(f"chart {name}", c["src"])
+cite("advice", d["advice"]["src"])
 seen = set()
 for p in d["providers"]:
     pid = p["id"]
@@ -38,6 +42,8 @@ for p in d["providers"]:
             errs.append(f"{pid}: missing {key}")
     if not p["facts"] and p["grade"] != "?":
         errs.append(f"{pid}: graded with no facts")
+    if set(p["m"]) != {"em", "s3", "pue", "water", "req", "hourly", "gas"}:
+        errs.append(f"{pid}: disclosure matrix row incomplete")
     for n, f in enumerate(p["facts"]):
         cite(f"{pid} fact {n + 1}", f["src"])
         if f["ev"] not in {"company", "press", "estimate"}:

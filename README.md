@@ -12,13 +12,14 @@ its source. Where nothing was found, the entry says so.
 | File | What it is |
 |---|---|
 | `site/data.json` | All the research: findings, providers, per-query figures, grid intensities, sources. |
-| `site/index.html` | One page that renders `data.json`. No build step, no dependencies. |
+| `site/index.html` | One page that renders `data.json` as tiers, matrices and charts. No build step, no dependencies. |
 | `check.py` | Fails if any fact lacks a source, any source is unused, or (with `--links`) any source URL is dead. |
 | `wrangler.jsonc` | Cloudflare deploy of `site/` to the custom domain. |
 
 ## Change it
 
-Edit `site/data.json`. Each fact is one line:
+Edit `site/data.json`. It holds the providers (facts, grade, the `m` disclosure
+row), `charts`, `advice`, `stats`, `grid` and `sources`. A fact looks like:
 
 ```json
 { "t": "Fleet average PUE 1.09 in 2025.", "src": ["g-report"], "ev": "company" }
