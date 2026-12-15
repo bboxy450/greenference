@@ -755,7 +755,7 @@
   {
    "id": "lambda",
    "name": "Lambda",
-   "serves": "Lambda Cloud, Inference API",
+   "serves": "Lambda Cloud GPU instances",
    "kind": "Neocloud",
    "grade": "D",
    "power": "unknown",
@@ -776,6 +776,13 @@
       "lambda-sacra"
      ],
      "ev": "press"
+    },
+    {
+     "t": "Its Inference API is being wound down; Lambda now points customers to GPU instances.",
+     "src": [
+      "lambda-inf"
+     ],
+     "ev": "company"
     }
    ],
    "gaps": "No emissions, power mix, PUE or water figures.",
@@ -1617,6 +1624,30 @@
   "arxiv-account": [
    "arXiv 2606.10660: carbon accounting for AI inference",
    "https://arxiv.org/html/2606.10660"
+  ],
+  "or-models": [
+   "OpenRouter: model and provider endpoint prices, read 15 Dec 2026",
+   "https://openrouter.ai/models"
+  ],
+  "aa-index": [
+   "Artificial Analysis: Intelligence Index leaderboard, read 15 Dec 2026",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "scw-price": [
+   "Scaleway: Generative APIs pricing",
+   "https://www.scaleway.com/en/pricing/model-as-a-service/"
+  ],
+  "ovh-catalog": [
+   "OVHcloud: AI Endpoints catalog",
+   "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+  ],
+  "ecb-fx": [
+   "ECB euro reference rates, 15 Dec 2026 (1 EUR = 1.0733 USD)",
+   "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  ],
+  "lambda-inf": [
+   "Lambda: Inference API page",
+   "https://lambda.com/inference"
   ]
  },
  "stats": [
@@ -1964,6 +1995,133 @@
    "src": [
     "oai-epoch",
     "oai-norway"
+   ]
+  },
+  "frontier": {
+   "rows": [
+    [
+     "anthropic",
+     "Claude Fable 5.2",
+     65,
+     16.0
+    ],
+    [
+     "microsoft",
+     "Claude Fable 5.2",
+     65,
+     16.0
+    ],
+    [
+     "google",
+     "Claude Fable 5.2",
+     65,
+     16.0
+    ],
+    [
+     "openai",
+     "GPT-6.3 Astra",
+     64,
+     16.0
+    ],
+    [
+     "aws",
+     "GPT-6.3 Astra",
+     64,
+     16.0
+    ],
+    [
+     "meta",
+     "Muse Wonder",
+     50,
+     8.0
+    ],
+    [
+     "alibaba",
+     "Kimi K3.1 Pro",
+     47,
+     4.6
+    ],
+    [
+     "together",
+     "Kimi K3.1 Pro",
+     47,
+     4.0
+    ],
+    [
+     "nebius",
+     "Kimi K3.1 Pro",
+     47,
+     4.0
+    ],
+    [
+     "mistral",
+     "GLM-5.4",
+     42,
+     2.15
+    ],
+    [
+     "crusoe",
+     "GLM-5.4",
+     42,
+     2.15
+    ],
+    [
+     "deepseek",
+     "DeepSeek V4.1 Flash",
+     41,
+     0.26
+    ],
+    [
+     "coreweave",
+     "DeepSeek V4.1 Flash",
+     41,
+     0.26
+    ],
+    [
+     "cloudflare",
+     "DeepSeek V4.1 Flash",
+     41,
+     0.26
+    ],
+    [
+     "xai",
+     "Grok 4.7",
+     35,
+     3.0
+    ],
+    [
+     "scaleway",
+     "GLM-5.3",
+     32,
+     2.92
+    ],
+    [
+     "ovh",
+     "DeepSeek V4.1 Flash 1017",
+     32,
+     0.55
+    ],
+    [
+     "cerebras",
+     "Qwen3.8 27B",
+     20,
+     1.12
+    ],
+    [
+     "groq",
+     "gpt-oss-120b",
+     4,
+     0.43
+    ]
+   ],
+   "unplotted": "Not plotted: Fireworks AI (no grade), Oracle, Nscale and Lambda (no public per-token listing found).",
+   "note": "Each point is the most capable model a provider serves, by Artificial Analysis Intelligence Index, and the lowest listed price for it there: US dollars per million tokens, three parts input to one part output. Google's own Gemini 4 Neon scores 62 at $6; Mistral's own Large 4 scores 26 at $1.05.",
+   "src": [
+    "or-models",
+    "aa-index",
+    "scw-price",
+    "ovh-catalog",
+    "ecb-fx"
    ]
   }
  }
