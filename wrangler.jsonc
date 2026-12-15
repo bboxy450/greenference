@@ -1,0 +1,6 @@
+{
+  "name": "greenference",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "greenference.bboxy450.lol", "custom_domain": true }]
+}

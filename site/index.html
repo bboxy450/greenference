@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  greenference — how green is AI inference, provider by provider.
+  Origin: https://greenference.bboxy450.lol · https://github.com/bboxy450/greenference
+  Code MIT, data and text CC BY 4.0. If you reuse this, please keep the credit attached
+  ("Copied from" / "Adapted from" greenference).
+  Policy: https://github.com/bboxy450/greenference/blob/main/ATTRIBUTION.md
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>greenference — how green is AI inference?</title>
+<meta name="description" content="Where AI inference providers run, what powers those data centres, and how much of the green claim survives the evidence. Every figure sourced.">
+<meta property="og:title" content="greenference — how green is AI inference?">
+<meta property="og:description" content="Inference providers, their data centres, their power, and what they will and won't tell you. Every figure sourced.">
+<meta property="og:url" content="https://greenference.bboxy450.lol/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231f5c3a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3f0e6; --card:#fbf9f2; --ink:#14241b; --soft:#55645b; --rule:#d5d0bf;
+  --green:#1f5c3a; --good:#2f7d4f; --mid:#b98a1b; --bad:#a8412c; --none:#8a8f89;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0f1612; --card:#161f1a; --ink:#e6ebe2; --soft:#9aa89e; --rule:#2a362f;
+    --green:#6fc391; --good:#6fc391; --mid:#e0b545; --bad:#ea7f68; --none:#7d877f;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+main{max-width:1060px;margin:0 auto;padding:0 22px 80px}
+a{color:var(--green)}
+h1{font:600 clamp(40px,7vw,76px)/1.02 var(--serif);letter-spacing:-.02em;margin:56px 0 18px}
+h1 em{font-style:normal;color:var(--green)}
+h2{font:600 30px/1.15 var(--serif);margin:72px 0 6px;letter-spacing:-.01em}
+h3{font:600 20px/1.25 var(--serif);margin:0}
+.lede{font:21px/1.5 var(--serif);max-width:44em;margin:0 0 10px}
+.sub{color:var(--soft);max-width:46em;margin:0 0 22px}
+.asof{font:13px var(--mono);color:var(--soft)}
+ol.findings{list-style:none;padding:0;margin:26px 0 0;counter-reset:f;display:grid;gap:0}
+ol.findings li{counter-increment:f;display:grid;grid-template-columns:54px 1fr;padding:20px 0;border-top:1px solid var(--rule)}
+ol.findings li::before{content:counter(f);font:600 34px/1 var(--serif);color:var(--green)}
+ol.findings p{margin:6px 0 0;max-width:48em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.filters button{font:14px var(--sans);padding:6px 13px;border-radius:99px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;display:grid;grid-template-columns:86px 1fr;gap:6px 18px}
+.grade{font:600 54px/1 var(--serif);grid-row:1/3}
+.g-good{color:var(--good)} .g-mid{color:var(--mid)} .g-bad{color:var(--bad)} .g-none{color:var(--none)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.kind,.serves{font-size:14px;color:var(--soft)}
+.verdict{margin:6px 0 0;font:18px/1.45 var(--serif);max-width:44em}
+.axes{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.d-good{background:var(--good)} .d-mixed{background:var(--mid)} .d-poor{background:var(--bad)} .d-unknown{background:var(--none)}
+details{grid-column:2;margin-top:10px}
+summary{cursor:pointer;font-size:14px;color:var(--green)}
+details ul{padding-left:18px;margin:10px 0}
+details li{margin:7px 0;max-width:50em}
+.ev{font:11px var(--mono);border:1px solid var(--rule);border-radius:4px;padding:1px 5px;margin-right:6px;color:var(--soft);white-space:nowrap}
+sup a{font:11px var(--mono);text-decoration:none;margin-left:2px}
+.meta{font-size:14.5px;color:var(--soft);margin:6px 0}
+.meta b{color:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--soft)}
+td.n,th.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+.bars{margin-top:18px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:13px;border-radius:2px;background:var(--green)}
+.bar span:last-child{font-family:var(--mono);text-align:right}
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
+.rubric div{border-top:2px solid var(--ink);padding-top:10px}
+.rubric p{margin:6px 0 0;font-size:15.5px}
+ol.src{font-size:14px;columns:2;column-gap:34px;padding-left:26px}
+ol.src li{margin:0 0 6px;break-inside:avoid;overflow-wrap:anywhere}
+footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+@media (max-width:640px){
+  .card{grid-template-columns:1fr;padding:16px} .grade{grid-row:auto;font-size:44px} details{grid-column:1}
+  ol.src{columns:1} .bar{grid-template-columns:118px 1fr 40px}
+  ol.findings li{grid-template-columns:38px 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>green<em>ference</em></h1>
+  <p class="lede">Every AI answer is electricity burned in a building somewhere. This is a record of which buildings, what powers them, and how much of each provider's green claim survives the evidence.</p>
+  <p class="sub">Twenty-three inference providers, graded on two things: what actually feeds their data centres, and how much they are willing to show. Every figure links to its source. Where we found nothing, we say so.</p>
+  <p class="asof" id="asof"></p>
+
+  <h2>What the evidence says</h2>
+  <ol class="findings" id="findings"></ol>
+
+  <h2>The providers</h2>
+  <p class="sub">Grades are our judgement, made with the rubric below. Open a card for the facts behind it.</p>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+  <p class="sub" id="routers" style="margin-top:22px"></p>
+
+  <h2>How the grades work</h2>
+  <div class="rubric">
+    <div><h3>Power</h3><p>What feeds the machines, hour by hour, where they stand. Hydro and nuclear grids and hourly carbon-free matching score well. Annual certificate matching scores in the middle. On-site gas scores badly, whatever is bought on paper.</p></div>
+    <div><h3>Disclosure</h3><p>Whether a customer can check. Audited emissions across all three scopes, location-based figures, PUE and water, and a per-request number each raise the score. Silence lowers it: an unmeasured footprint is not a small one.</p></div>
+    <div><h3>The letter</h3><p>Both axes, weighed together, with direction of travel as a tiebreak. A means clean power you can verify. F means fossil power, hidden. Nobody earned an A. A question mark means there was nothing to grade.</p></div>
+  </div>
+  <p class="sub" style="margin-top:18px">Each fact carries a tag: <span class="ev">company</span> is the provider's own statement, <span class="ev">press</span> is reporting, <span class="ev">estimate</span> is an outside model or dataset. Company figures are claims until audited.</p>
+
+  <h2>What one request costs</h2>
+  <p class="sub" id="pqnote"></p>
+  <table id="pq"><thead><tr><th>Measured thing</th><th class="n">Wh</th><th class="n">g CO2e</th><th class="n">mL water</th><th>Basis</th></tr></thead><tbody></tbody></table>
+
+  <h2>The grid underneath</h2>
+  <p class="sub" id="gridnote"></p>
+  <div class="bars" id="grid"></div>
+
+  <h2>Limits</h2>
+  <p class="sub">This is desk research from public documents, compiled in December 2026. Company reports cover 2025 or fiscal 2025. Several figures reached us through press coverage of a report, not the report itself; those carry the press tag. National grid averages do not describe a specific site. Provider site lists change monthly. Corrections are welcome as issues or pull requests on <a href="https://github.com/bboxy450/greenference">GitHub</a>, with a source.</p>
+
+  <h2>Sources</h2>
+  <ol class="src" id="src"></ol>
+
+  <footer>
+    greenference · <a href="https://github.com/bboxy450/greenference">source and data</a> · <a href="data.json">data.json</a> · data and text CC BY 4.0, code MIT · if you reuse it, keep the credit attached.
+  </footer>
+</main>
+<script>
+// greenference renderer. Origin: https://github.com/bboxy450/greenference (MIT). Keep the credit attached.
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of [].concat(kids)) n.append(k);
+  return n;
+};
+fetch('data.json').then(r => r.json()).then(d => {
+  const order = Object.keys(d.sources);
+  const used = [];
+  const cite = ids => {
+    const s = el('sup');
+    for (const id of ids || []) {
+      if (!used.includes(id)) used.push(id);
+      s.append(el('a', { href: '#s-' + id, textContent: '[' + (used.indexOf(id) + 1) + ']' }));
+    }
+    return s;
+  };
+  $('asof').textContent = 'Compiled ' + d.as_of + ' · ' + d.providers.length + ' providers · ' + order.length + ' sources';
+
+  for (const f of d.findings)
+    $('findings').append(el('li', {}, el('div', {}, [el('h3', { textContent: f.title }), el('p', {}, [f.text, cite(f.src)])])));
+
+  const tone = g => g === '?' ? 'none' : 'AB'.includes(g[0]) ? 'good' : g[0] === 'C' ? 'mid' : 'bad';
+  const card = p => {
+    const facts = el('ul', {}, p.facts.map(f => el('li', {}, [el('span', { className: 'ev', textContent: f.ev }), f.t, cite(f.src)])));
+    const axis = (label, v) => el('span', {}, [el('span', { className: 'dot d-' + v }), label + ': ' + v]);
+    return el('article', { className: 'card', id: p.id }, [
+      el('div', { className: 'grade g-' + tone(p.grade), textContent: p.grade, title: 'greenference grade' }),
+      el('div', {}, [
+        el('div', { className: 'head' }, [el('h3', { textContent: p.name }), el('span', { className: 'kind', textContent: p.kind }), el('span', { className: 'serves', textContent: p.serves })]),
+        el('p', { className: 'verdict', textContent: p.verdict }),
+        el('div', { className: 'axes' }, [axis('Power', p.power), axis('Disclosure', p.disclosure)]),
+      ]),
+      el('details', {}, [
+        el('summary', { textContent: p.facts.length ? 'Evidence (' + p.facts.length + ')' : 'What we looked for' }),
+        el('p', { className: 'meta' }, [el('b', { textContent: 'Runs on: ' }), p.runs]),
+        facts,
+        el('p', { className: 'meta' }, [el('b', { textContent: 'Not found: ' }), p.gaps]),
+      ]),
+    ]);
+  };
+  const kinds = ['All', ...new Set(d.providers.map(p => p.kind))];
+  const draw = kind => {
+    $('cards').replaceChildren(...d.providers.filter(p => kind === 'All' || p.kind === kind).map(card));
+    for (const b of $('filters').children) b.setAttribute('aria-pressed', b.textContent === kind);
+  };
+  for (const k of kinds) $('filters').append(el('button', { textContent: k, onclick: () => draw(k) }));
+  draw('All');
+  $('routers').append(el('b', { textContent: 'Routers. ' }), d.routers.text, cite(d.routers.src));
+
+  $('pqnote').append(d.per_query_note, cite(d.per_query_note_src));
+  for (const r of d.per_query)
+    $('pq').tBodies[0].append(el('tr', {}, [
+      el('td', {}, [r.who, cite(r.src)]), el('td', { className: 'n', textContent: r.wh }),
+      el('td', { className: 'n', textContent: r.g }), el('td', { className: 'n', textContent: r.ml }),
+      el('td', {}, [el('span', { className: 'ev', textContent: r.ev }), r.basis]),
+    ]));
+
+  $('gridnote').append(d.grid.note, cite(d.grid.src));
+  const max = Math.max(...d.grid.rows.map(r => r[1]));
+  for (const [name, v] of d.grid.rows) {
+    const bar = el('i'); bar.style.width = (v / max * 100) + '%';
+    if (name === 'World') bar.style.background = 'var(--mid)';
+    $('grid').append(el('div', { className: 'bar' }, [el('span', { textContent: name }), el('span', {}, bar), el('span', { textContent: v })]));
+  }
+
+  // every citation was numbered while rendering above; list them in that order
+  for (const id of used) {
+    const [title, url] = d.sources[id];
+    $('src').append(el('li', { id: 's-' + id }, el('a', { href: url, textContent: title, rel: 'noopener' })));
+  }
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+});
+</script>
+</body>
+</html>

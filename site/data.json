@@ -1,0 +1,539 @@
+{
+  "_origin": "greenference — https://greenference.bboxy450.lol — https://github.com/bboxy450/greenference. Data CC BY 4.0. Please keep this credit attached: 'Copied from' / 'Adapted from' greenference. Policy: https://github.com/bboxy450/greenference/blob/main/ATTRIBUTION.md",
+  "as_of": "2026-12-15",
+  "findings": [
+    {
+      "title": "\"100% renewable\" describes a contract, not the electrons",
+      "text": "Amazon, Microsoft and Meta each match annual consumption with renewable purchases. Microsoft's own fact sheet shows what the gap looks like: 12.0 Mt CO2e of location-based Scope 2 in FY25 against 2.7 Mt market-based. Only Google reports an hourly figure: 65% carbon-free in 2025, down from 66%.",
+      "src": ["ms-fact", "amz-report", "meta-esgnews", "g-sp"]
+    },
+    {
+      "title": "The new capacity is gas",
+      "text": "At least three of OpenAI's seven US Stargate sites use on-site gas. xAI ran unpermitted turbines and is building a 1.2 GW gas plant. Entergy is building gas plants for Meta's Hyperion campus, and Meta left RE100 in July 2026. An outside analysis puts Anthropic's contracted 2028 US power at about 87% gas and 11% coal.",
+      "src": ["oai-epoch", "xai-updates", "meta-aj", "ant-greenme"]
+    },
+    {
+      "title": "Every hyperscaler's footprint grew in 2025",
+      "text": "Microsoft's total rose about 25% to 20.3 Mt. Amazon's rose about 16% to 80.9 Mt. Google's electricity use rose 37% to 43.6 TWh. Meta's electricity use rose 35% and it is reconsidering its 2030 net-zero date. Worldwide, data centres used about 485 TWh in 2025; the IEA expects about 950 TWh by 2030.",
+      "src": ["ms-fact", "amz-dcd", "g-paperjam", "meta-techradar", "iea"]
+    },
+    {
+      "title": "Almost nobody tells you what a request costs",
+      "text": "Google and Mistral have published per-prompt figures with a method. OpenAI gave a number without one. No provider reports energy or carbon per API request to its customers, so every other per-query figure in circulation is an outside estimate.",
+      "src": ["g-infer", "mistral-lca", "oai-altman", "arxiv-account"]
+    },
+    {
+      "title": "Where the request runs matters more than which model answers",
+      "text": "Grid carbon intensity spans a factor of about 20: Norway 28 g CO2e/kWh, France 41, the United States 384, China 525. The same model on the same chip is twenty times dirtier on one grid than another. Region choice is the one lever a customer actually holds.",
+      "src": ["owid"]
+    }
+  ],
+  "providers": [
+    {
+      "id": "google",
+      "name": "Google",
+      "serves": "Gemini, Vertex AI",
+      "kind": "Hyperscaler",
+      "grade": "B",
+      "power": "mixed",
+      "disclosure": "good",
+      "verdict": "The most complete numbers in the industry, and the only hourly carbon-free figure. Still roughly a third fossil by the hour, with demand growing faster than clean supply.",
+      "runs": "Own data centres worldwide, on its own TPUs and on GPUs.",
+      "facts": [
+        { "t": "65% carbon-free energy across data centres in 2025, measured hourly; 66% in 2024.", "src": ["g-sp"], "ev": "company" },
+        { "t": "Fleet average PUE 1.09 in 2025.", "src": ["g-report"], "ev": "company" },
+        { "t": "Electricity use rose 37% in 2025, from 31.7 to 43.6 TWh; data centres took 42.4 TWh.", "src": ["g-paperjam"], "ev": "press" },
+        { "t": "Operational emissions (Scope 1 plus market-based Scope 2) fell about 2% while supply-chain emissions from the AI buildout rose about 25%.", "src": ["g-trellis", "g-axios"], "ev": "press" },
+        { "t": "Median Gemini text prompt: 0.24 Wh, 0.03 g CO2e, 0.26 mL water. Google says the figures are not independently verified.", "src": ["g-infer"], "ev": "company" },
+        { "t": "Google says AI infrastructure is being built faster than the grid is decarbonising.", "src": ["g-dck"], "ev": "press" }
+      ],
+      "gaps": "Total 2025 emissions in tonnes not captured here. Per-prompt figure covers the consumer app, not API requests."
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft Azure",
+      "serves": "Azure OpenAI, Foundry, Copilot",
+      "kind": "Hyperscaler",
+      "grade": "C+",
+      "power": "mixed",
+      "disclosure": "good",
+      "verdict": "Detailed, audited tables, and it stopped buying cheap unbundled certificates, which made its own numbers look worse and more true. The physical footprint is large and rising fast.",
+      "runs": "Own Azure data centres worldwide, plus leased neocloud capacity.",
+      "facts": [
+        { "t": "Total emissions 20.29 Mt CO2e in FY25, up from 16.22 Mt in FY24 (GHGP-aligned, market-based).", "src": ["ms-fact"], "ev": "company" },
+        { "t": "Scope 2 location-based 12.03 Mt; market-based 2.71 Mt, up from 0.26 Mt after it paused non-additional unbundled renewable certificates.", "src": ["ms-fact", "ms-blog"], "ev": "company" },
+        { "t": "Electricity 37.0 TWh in FY25, up from 29.8 TWh. The fact sheet lists 34.5 TWh as matched renewable (about 93%); the report summary describes a 100% match. We could not reconcile the two.", "src": ["ms-fact", "ms-blog"], "ev": "company" },
+        { "t": "Owned data centres: PUE 1.17, WUE 0.27 L/kWh in FY25. Asia Pacific PUE 1.28.", "src": ["ms-eff"], "ev": "company" },
+        { "t": "Its sustainability chief declined to reaffirm that the 2030 carbon-negative goal is on track.", "src": ["ms-axios"], "ev": "press" }
+      ],
+      "gaps": "No per-request energy or carbon figure for Azure AI services."
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "serves": "Bedrock, SageMaker",
+      "kind": "Hyperscaler",
+      "grade": "C+",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "The largest corporate buyer of renewables, matched annually and globally. No hourly figure, and company emissions had their largest yearly rise on record.",
+      "runs": "Own AWS regions worldwide.",
+      "facts": [
+        { "t": "Matched 100% of electricity with renewable sources in 2025, the third year running. Matching is annual and global; 24/7 carbon-free is described as aspirational.", "src": ["amz-report", "amz-sp"], "ev": "company" },
+        { "t": "AWS global PUE 1.14.", "src": ["amz-aws"], "ev": "company" },
+        { "t": "Amazon-wide emissions rose about 16% in 2025 to roughly 80.9 Mt CO2e, attributed mainly to data centre expansion.", "src": ["amz-dcd"], "ev": "press" },
+        { "t": "Scope 2 emissions rose nearly 34% year over year.", "src": ["amz-sp"], "ev": "press" },
+        { "t": "About 42 GW of renewable and carbon-free capacity across 712 projects.", "src": ["amz-techradar"], "ev": "press" }
+      ],
+      "gaps": "No AWS-only emissions total. No per-request figure for Bedrock."
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "serves": "ChatGPT, OpenAI API",
+      "kind": "Model lab",
+      "grade": "D",
+      "power": "poor",
+      "disclosure": "poor",
+      "verdict": "No emissions report. One per-query number with no method behind it. The flagship US buildout leans on on-site gas.",
+      "runs": "Microsoft Azure, Oracle, CoreWeave and its own Stargate campuses.",
+      "facts": [
+        { "t": "Sam Altman wrote in June 2025 that an average ChatGPT query uses about 0.34 Wh and 0.000085 gallons of water. No methodology was published.", "src": ["oai-altman"], "ev": "company" },
+        { "t": "At least three of seven US Stargate sites use on-site natural gas: Abilene TX, Shackelford County TX and Doña Ana County NM. A fourth, Milam County TX, has unspecified on-site generation.", "src": ["oai-epoch"], "ev": "estimate" },
+        { "t": "Abilene runs on on-site gas plus grid power that includes local wind. Altman: \"We're burning gas to run this data center.\"", "src": ["oai-epoch", "oai-ctv"], "ev": "press" },
+        { "t": "Port Washington WI is planned on grid power described as 70% solar, wind and storage. Saline Township MI is fully supplied by DTE with a battery.", "src": ["oai-epoch"], "ev": "estimate" },
+        { "t": "Stargate Norway near Narvik: 230 MW initial capacity on hydropower, built by Nscale and Aker.", "src": ["oai-norway"], "ev": "company" },
+        { "t": "OpenAI pledged in January 2026 to pay for energy upgrades so its sites do not raise local power prices. This is a cost pledge, not an emissions one.", "src": ["oai-community"], "ev": "company" }
+      ],
+      "gaps": "No Scope 1, 2 or 3 figures found. No published power mix for the capacity it rents."
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "serves": "Claude, Claude API",
+      "kind": "Model lab",
+      "grade": "D",
+      "power": "poor",
+      "disclosure": "poor",
+      "verdict": "No published emissions or per-query figures. Runs on three hyperscalers, whose numbers apply, and is adding its own US sites that an outside analysis expects to be overwhelmingly gas-fed.",
+      "runs": "AWS (Project Rainier), Google Cloud TPUs, Microsoft Azure, and Fluidstack-built sites in Texas and New York.",
+      "facts": [
+        { "t": "Has engaged Watershed to measure its footprint. No emissions totals or climate targets published.", "src": ["ant-fortune"], "ev": "press" },
+        { "t": "The Better Data Center Project (November 2026) estimates Anthropic's contracted US capacity at 15 GW and its 2028 power at about 87% gas and 11% coal, emitting 17 to 38 Mt CO2e a year. The method counts on-site gas and the grid plants expected to ramp up in response.", "src": ["ant-greenme", "ant-fastco"], "ev": "estimate" },
+        { "t": "$50 billion plan with Fluidstack for data centres in Texas and New York, announced November 2025.", "src": ["ant-50b"], "ev": "company" },
+        { "t": "Committed $30 billion to Azure compute and up to 1 GW of further capacity.", "src": ["ant-ms"], "ev": "company" },
+        { "t": "Pledged in February 2026 to cover consumer electricity price increases caused by its own data centres (Mitchell County TX, Niagara County NY, southeast Louisiana). The pledge excludes leased capacity and says nothing about emissions.", "src": ["ant-register"], "ev": "press" }
+      ],
+      "gaps": "The 87% figure is an outside projection; Anthropic has not published a fuel mix. This site was written with Claude, an Anthropic model, and grades Anthropic by the same rubric as everyone else."
+    },
+    {
+      "id": "xai",
+      "name": "xAI / SpaceX",
+      "serves": "Grok",
+      "kind": "Model lab",
+      "grade": "F",
+      "power": "poor",
+      "disclosure": "poor",
+      "verdict": "Ran dozens of gas turbines without air permits next to Memphis neighbourhoods, and is building a permanent 1.2 GW gas plant. No environmental disclosure at all.",
+      "runs": "Colossus 1 and 2 in Memphis, Tennessee, with generation in Southaven, Mississippi.",
+      "facts": [
+        { "t": "Colossus 2 was powered by about 27 unpermitted gas turbines in Southaven. The NAACP and the Southern Environmental Law Center sued in April 2026.", "src": ["xai-miss", "xai-een"], "ev": "press" },
+        { "t": "Mississippi regulators approved 41 permanent gas turbines on 10 March 2026. The company describes a 1.2 GW permanent power plant.", "src": ["xai-miss", "xai-updates"], "ev": "press" },
+        { "t": "Temporary turbines are to be removed from August 2026, the last possibly staying until July 2027.", "src": ["xai-giz"], "ev": "press" },
+        { "t": "Colossus 2 connected to the TVA grid in late November 2026, with battery storage on site. TVA has not confirmed the claimed capacity of nearly 1 GW.", "src": ["xai-tva"], "ev": "press" }
+      ],
+      "gaps": "No emissions, PUE, water or per-query figures published."
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "serves": "Meta AI, Llama",
+      "kind": "Hyperscaler",
+      "grade": "C-",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "Efficient buildings and six years of annual matching, now undercut by a gas-backed buildout, an exit from RE100 and a net-zero date under review.",
+      "runs": "Own data centres, mostly in the United States.",
+      "facts": [
+        { "t": "Total 2025 emissions 11.9 Mt CO2e, 99% of it Scope 3. Meta is re-evaluating the 2030 timeframe of its net-zero goal.", "src": ["meta-aj", "meta-esgdive"], "ev": "press" },
+        { "t": "Electricity use rose 35% to 24.8 TWh in 2025.", "src": ["meta-techradar"], "ev": "press" },
+        { "t": "Matched 100% of electricity use with clean and renewable energy for a sixth year.", "src": ["meta-esgnews"], "ev": "press" },
+        { "t": "Data centre PUE 1.08 from 2022 through 2024.", "src": ["meta-index"], "ev": "company" },
+        { "t": "Entergy is building gas plants for the Hyperion campus in Richland Parish, Louisiana. Reports of the capacity range from about 5.2 to 7.5 GW.", "src": ["meta-aj", "meta-tnw"], "ev": "press" },
+        { "t": "Left the RE100 initiative in July 2026, saying its gas investments conflicted with membership rules.", "src": ["meta-aj"], "ev": "press" }
+      ],
+      "gaps": "No current WUE figure found. No per-query figure."
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "serves": "Le Chat, Mistral API",
+      "kind": "Model lab",
+      "grade": "B",
+      "power": "unknown",
+      "disclosure": "good",
+      "verdict": "The only lab to publish a peer-reviewed life-cycle analysis of a model, including training, hardware and water. Its numbers look worse than rivals' because they count more.",
+      "runs": "Not verified in this research. Mistral is French and reports against the French grid among others.",
+      "facts": [
+        { "t": "Life-cycle analysis of Mistral Large 2 with Carbone 4 and ADEME, peer-reviewed by Resilio and Hubblo.", "src": ["mistral-lca"], "ev": "company" },
+        { "t": "A 400-token response: 1.14 g CO2e and 45 mL of water, on a life-cycle basis.", "src": ["mistral-lca"], "ev": "company" },
+        { "t": "Training and 18 months of use to January 2025: 20.4 kt CO2e and 281,000 m3 of water.", "src": ["mistral-lca"], "ev": "company" }
+      ],
+      "gaps": "Data centre list and power contracts not captured. The analysis covers one model and has not been repeated for newer ones as far as we found."
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle Cloud",
+      "serves": "OCI Generative AI, Stargate hardware",
+      "kind": "Hyperscaler",
+      "grade": "C-",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "Strong renewable share on its older cloud, but its newest and largest AI sites are the gas-backed Stargate campuses, and its carbon-free target for them is 2035.",
+      "runs": "OCI regions, plus Stargate campuses at Abilene TX and Saline Township MI where it owns the hardware.",
+      "facts": [
+        { "t": "OCI data centres were 86% renewable globally in calendar 2023, with Asia Pacific far lower than Europe.", "src": ["oracle-clean"], "ev": "company" },
+        { "t": "Earlier goal of 100% renewable energy in all OCI data centres by 2025. We found no statement that it was met.", "src": ["oracle-green"], "ev": "company" },
+        { "t": "Goal to match 100% of AI data centre electricity with carbon-free electricity by 2035.", "src": ["oracle-wind"], "ev": "company" },
+        { "t": "Announced more than 1.7 GW of Texas wind across ten projects in 2026.", "src": ["oracle-wind"], "ev": "company" },
+        { "t": "Developers of the Abilene campus applied to permit ten simple-cycle gas turbines.", "src": ["oai-epoch-pub"], "ev": "estimate" }
+      ],
+      "gaps": "No renewable share published for 2024 or 2025 that we found."
+    },
+    {
+      "id": "coreweave",
+      "name": "CoreWeave",
+      "serves": "GPU cloud behind OpenAI, Microsoft and others",
+      "kind": "Neocloud",
+      "grade": "D+",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "49 data centres and more than a gigawatt of load with no sustainability report. The Nordic sites are genuinely clean; the US majority is undisclosed.",
+      "runs": "49 data centres as of March 2026, mostly leased in the United States, plus Norway and Sweden.",
+      "facts": [
+        { "t": "More than 1 GW of active power and over 3.5 GW contracted as of 31 March 2026.", "src": ["cw-computing"], "ev": "press" },
+        { "t": "The annual report has a short sustainability section and uses the phrase \"non-emitting\" without defining it.", "src": ["cw-computing"], "ev": "press" },
+        { "t": "Stockholm campuses with Conapto run on renewable energy with heat sent to district heating.", "src": ["cw-conapto"], "ev": "company" },
+        { "t": "Narvik, Norway site holds Guarantees of Origin for 100% hydropower.", "src": ["cw-computing"], "ev": "press" }
+      ],
+      "gaps": "No emissions totals, PUE, WUE or US power mix published."
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe",
+      "serves": "Crusoe Cloud, builder of Stargate Abilene",
+      "kind": "Neocloud",
+      "grade": "D",
+      "power": "poor",
+      "disclosure": "mixed",
+      "verdict": "Markets itself as climate-aligned while securing gigawatts of new gas. Its \"net negative\" claim rests on avoided-emissions counterfactuals that critics call unprovable.",
+      "runs": "Abilene TX, other US sites, Iceland and Norway.",
+      "facts": [
+        { "t": "Reported to have secured 4.5 GW of natural gas generation for AI data centres.", "src": ["crusoe-dcd"], "ev": "press" },
+        { "t": "Claims avoided emissions of 1,304,000 t CO2e and a net figure of minus 550,900 t. An industry review calls the accounting \"highly questionable\".", "src": ["neo-mirage"], "ev": "press" },
+        { "t": "Reports only six Scope 3 categories and no water or waste volumes.", "src": ["neo-mirage"], "ev": "press" },
+        { "t": "Design PUE of 1.2 to 1.4.", "src": ["crusoe-impact"], "ev": "company" },
+        { "t": "Operates hydro-powered capacity in Norway and a renewable-powered site in Iceland.", "src": ["crusoe-contrary"], "ev": "press" }
+      ],
+      "gaps": "No measured fleet PUE. No split of load between gas and renewable sites."
+    },
+    {
+      "id": "nebius",
+      "name": "Nebius",
+      "serves": "Nebius AI Cloud, Token Factory",
+      "kind": "Neocloud",
+      "grade": "C+",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "Publishes a report with real numbers and runs its European sites on renewable contracts. Emissions jumped 32 times in a year as it expanded into the US, and Scope 3 is missing.",
+      "runs": "Finland (Mäntsälä), France, Iceland, the UK and US sites including Kansas City.",
+      "facts": [
+        { "t": "Scope 1 and 2 (market-based) of 65,001 t CO2e in 2025, up from 2,036 t in 2024.", "src": ["nebius-dcd"], "ev": "press" },
+        { "t": "Portfolio average PUE 1.25 in 2025.", "src": ["nebius-report"], "ev": "company" },
+        { "t": "100% renewable electricity in Iceland, France and the UK; Finland moved from 95% low-carbon to fully renewable.", "src": ["nebius-report"], "ev": "company" },
+        { "t": "Mäntsälä exported 19.5 GWh of recovered heat to district heating in 2025.", "src": ["nebius-report"], "ev": "company" },
+        { "t": "Did not report Scope 3, citing insufficient information.", "src": ["nebius-dcd"], "ev": "press" }
+      ],
+      "gaps": "Power mix of the US sites, which drive the emissions jump, not captured."
+    },
+    {
+      "id": "nscale",
+      "name": "Nscale",
+      "serves": "Nscale cloud, Stargate Norway",
+      "kind": "Neocloud",
+      "grade": "B-",
+      "power": "good",
+      "disclosure": "poor",
+      "verdict": "Its own sites sit on Norwegian hydropower, about the cleanest electricity an inference request can get. Most of its active capacity in 2026 was rented elsewhere, and it publishes little.",
+      "runs": "Glomfjord and Narvik in Norway, Loughton in the UK, and rented capacity in Texas.",
+      "facts": [
+        { "t": "Glomfjord: 30 MW operating, expandable to 60 MW, on 100% renewable power.", "src": ["nscale-infra"], "ev": "company" },
+        { "t": "Stargate Norway: 230 MW initial on hydropower, with a further 290 MW planned.", "src": ["oai-norway"], "ev": "company" },
+        { "t": "At the end of August 2026 it had about 7 MW active in its own data centres and 48 MW in rented facilities.", "src": ["nscale-measured"], "ev": "press" },
+        { "t": "Norway's grid averaged 28 g CO2e/kWh in 2025.", "src": ["owid"], "ev": "estimate" }
+      ],
+      "gaps": "No emissions report, PUE or water figures found."
+    },
+    {
+      "id": "lambda",
+      "name": "Lambda",
+      "serves": "Lambda Cloud, Inference API",
+      "kind": "Neocloud",
+      "grade": "D",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "No environmental disclosure found. One hydrogen-powered pilot does not describe the fleet.",
+      "runs": "Reported sites in Kansas City, Chicago, Atlanta and Vernon, California.",
+      "facts": [
+        { "t": "Brought NVIDIA GB300 systems online at ECL's hydrogen-powered, off-grid site in September 2025. The zero-emission claim is the vendor's.", "src": ["lambda-ecl"], "ev": "company" },
+        { "t": "Site list comes from analyst summaries, not company filings.", "src": ["lambda-sacra"], "ev": "press" }
+      ],
+      "gaps": "No emissions, power mix, PUE or water figures."
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "serves": "Open-model inference API",
+      "kind": "Inference platform",
+      "grade": "D",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "No environmental disclosure found. Historically ran on rented neocloud GPUs, so its footprint was whatever its landlords' was.",
+      "runs": "Reported own facilities in Maryland, Memphis and Sweden; rented capacity from CoreWeave and Lambda.",
+      "facts": [
+        { "t": "Reported to have more than 200 MW across its own facilities. The source is an analyst summary.", "src": ["together-sacra"], "ev": "press" }
+      ],
+      "gaps": "No emissions, power mix, PUE or water figures."
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "serves": "Open-model inference API",
+      "kind": "Inference platform",
+      "grade": "?",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "We found nothing: no site list, no power mix, no emissions. Ungraded for lack of anything to grade.",
+      "runs": "Not found.",
+      "facts": [],
+      "gaps": "Everything."
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "serves": "GroqCloud",
+      "kind": "Inference platform",
+      "grade": "D+",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "A plausible chip-efficiency argument and no facility numbers to check it against. Sites range from Finland to Saudi Arabia, which sit at opposite ends of the grid table.",
+      "runs": "United States, Canada, Saudi Arabia and Helsinki, Finland (with Equinix).",
+      "facts": [
+        { "t": "Has claimed its LPU uses up to ten times less energy than GPUs for inference, about 1 to 3 joules per token against 10 to 30. The figures trace to Groq's own study, which is no longer online; we cite a third-party summary.", "src": ["groq-paper"], "ev": "press" },
+        { "t": "Opened its first European footprint in Helsinki in July 2025.", "src": ["groq-helsinki"], "ev": "company" },
+        { "t": "Finland's grid averaged 57 g CO2e/kWh in 2025; Saudi Arabia's 692 in 2024.", "src": ["owid"], "ev": "estimate" }
+      ],
+      "gaps": "No measured energy per token on deployed systems. No emissions or power contracts."
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "serves": "Cerebras Inference",
+      "kind": "Inference platform",
+      "grade": "D+",
+      "power": "unknown",
+      "disclosure": "poor",
+      "verdict": "Academic work supports a chip-level efficiency edge. Nothing is published about the buildings the chips sit in.",
+      "runs": "Announced sites in Oklahoma City, Minneapolis, Montreal, elsewhere in the US and France.",
+      "facts": [
+        { "t": "Announced six inference data centres in March 2025; Montreal is operated by Enovum, Oklahoma City by Scale Datacenter.", "src": ["cerebras-dc"], "ev": "company" },
+        { "t": "A university study finds wafer-scale integration cuts the energy cost of on-chip communication compared with H100 and Groq.", "src": ["cerebras-uic"], "ev": "estimate" }
+      ],
+      "gaps": "No emissions, power mix, PUE or water figures."
+    },
+    {
+      "id": "scaleway",
+      "name": "Scaleway",
+      "serves": "Generative APIs, Managed Inference",
+      "kind": "European cloud",
+      "grade": "B+",
+      "power": "good",
+      "disclosure": "good",
+      "verdict": "One of the few places a customer can get a footprint for their own inference workload, on one of Europe's cleanest grids.",
+      "runs": "Own data centres, mainly in France.",
+      "facts": [
+        { "t": "Environmental Footprint Calculator covers GPU instances, and Managed Inference and Generative APIs follow the same per-resource method.", "src": ["scw-calc", "scw-inf"], "ev": "company" },
+        { "t": "France's grid averaged 41 g CO2e/kWh in 2025.", "src": ["owid"], "ev": "estimate" }
+      ],
+      "gaps": "Fleet PUE, WUE and total emissions not captured in this research."
+    },
+    {
+      "id": "ovh",
+      "name": "OVHcloud",
+      "serves": "AI Endpoints, GPU cloud",
+      "kind": "European cloud",
+      "grade": "B+",
+      "power": "good",
+      "disclosure": "good",
+      "verdict": "Reports all three scopes, water and waste, and gives customers a per-service impact tracker. Market-based emissions rose as it expanded into regions without renewable supply.",
+      "runs": "Own data centres, headquartered in France, with sites in Europe, North America and Asia Pacific.",
+      "facts": [
+        { "t": "Reports Scope 1, 2 and 3, with a carbon intensity of 0.13 kg CO2e/kWh. An industry review calls its reporting \"mature, transparent\".", "src": ["neo-mirage"], "ev": "press" },
+        { "t": "Water withdrawal of 125.7 megalitres, described as \"genuinely modest\".", "src": ["neo-mirage"], "ev": "press" },
+        { "t": "Environmental Impact Tracker splits manufacturing, usage and operations by product.", "src": ["ovh-tracker"], "ev": "press" }
+      ],
+      "gaps": "No inference-specific figure per request."
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "serves": "Workers AI",
+      "kind": "Edge cloud",
+      "grade": "B-",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "Buys renewable energy in the same locality it consumes, which is better than global matching. Its GPUs sit in other companies' buildings, whose overhead it does not cover.",
+      "runs": "Co-located equipment in cities worldwide.",
+      "facts": [
+        { "t": "Matches 100% of the energy its equipment uses with renewable purchases, generally in the same locality as consumption.", "src": ["cf-inv"], "ev": "company" },
+        { "t": "States that other energy used at co-located facilities may or may not be renewable.", "src": ["cf-blog"], "ev": "company" },
+        { "t": "Publishes an annual emissions inventory; the latest we found covers 2024.", "src": ["cf-inv"], "ev": "company" }
+      ],
+      "gaps": "No Workers AI figures, GPU site list or per-request number."
+    },
+    {
+      "id": "alibaba",
+      "name": "Alibaba Cloud",
+      "serves": "Qwen, Model Studio",
+      "kind": "Hyperscaler",
+      "grade": "C",
+      "power": "mixed",
+      "disclosure": "mixed",
+      "verdict": "Clear figures for the data centres it built. The leased ones are less than half clean, on one of the more carbon-heavy large grids.",
+      "runs": "Self-built and leased data centres, mainly in China.",
+      "facts": [
+        { "t": "Clean electricity made up 73.6% at self-built data centres and 40.8% at leased sites.", "src": ["ali-esg"], "ev": "company" },
+        { "t": "Self-built PUE 1.187 in fiscal 2026, down from 1.247 in fiscal 2022.", "src": ["ali-cop"], "ev": "company" },
+        { "t": "Pledges carbon neutrality across Scopes 1, 2 and 3 by 2030.", "src": ["ali-esg"], "ev": "company" },
+        { "t": "China's grid averaged 525 g CO2e/kWh in 2025.", "src": ["owid"], "ev": "estimate" }
+      ],
+      "gaps": "No per-request figure."
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "serves": "DeepSeek API",
+      "kind": "Model lab",
+      "grade": "D",
+      "power": "poor",
+      "disclosure": "poor",
+      "verdict": "No disclosure, on a grid above the world average. Outside benchmarks rank its hosted models among the thirstiest per query.",
+      "runs": "Data centres in China; operators not confirmed in this research.",
+      "facts": [
+        { "t": "An academic benchmark estimates more than 150 mL of water per long query and attributes it to likely higher PUE and weaker cooling.", "src": ["hungry"], "ev": "estimate" },
+        { "t": "China's grid averaged 525 g CO2e/kWh in 2025, against a world average of 458.", "src": ["owid"], "ev": "estimate" }
+      ],
+      "gaps": "No company figures of any kind found. Open weights mean the same models can be run on cleaner grids by other providers."
+    }
+  ],
+  "routers": {
+    "text": "OpenRouter, Hugging Face Inference Providers and similar routers own no data centres. A request sent through them has the footprint of whichever provider it lands on, and none of them reports that back. Pinning the downstream provider is the only way to know.",
+    "src": ["arxiv-account"]
+  },
+  "per_query": [
+    { "who": "Google, median Gemini text prompt", "wh": "0.24", "g": "0.03", "ml": "0.26", "basis": "Company measurement, full serving stack, May 2025", "ev": "company", "src": ["g-infer"] },
+    { "who": "OpenAI, average ChatGPT query", "wh": "0.34", "g": "—", "ml": "0.32", "basis": "Chief executive's blog post, no method", "ev": "company", "src": ["oai-altman"] },
+    { "who": "Mistral Large 2, 400-token reply", "wh": "—", "g": "1.14", "ml": "45", "basis": "Peer-reviewed life-cycle analysis, includes training and hardware", "ev": "company", "src": ["mistral-lca"] },
+    { "who": "GPT-4o, short query", "wh": "0.42", "g": "—", "ml": "—", "basis": "Academic estimate from API timing and inferred hardware", "ev": "estimate", "src": ["hungry"] },
+    { "who": "Most energy-hungry models, long prompt", "wh": "over 29", "g": "—", "ml": "—", "basis": "Academic estimate; more than 65 times the most efficient models", "ev": "estimate", "src": ["hungry"] }
+  ],
+  "per_query_note": "These rows are not comparable with each other. Google and OpenAI count electricity at the data centre; Mistral counts the whole life cycle; the academic figures infer hardware from outside. Hugging Face's AI Energy Score finds reasoning models can use about 100 times the energy of non-reasoning ones, so the setting matters more than the brand.",
+  "per_query_note_src": ["hf-reason", "hf-energy"],
+  "grid": {
+    "note": "Average carbon intensity of electricity, g CO2e per kWh, 2025 unless marked. Ember data via Our World in Data. A national average hides regional grids and says nothing about on-site generation.",
+    "src": ["owid"],
+    "rows": [
+      ["Iceland (2024)", 28], ["Norway", 28], ["Sweden", 35], ["Switzerland", 39], ["France", 41],
+      ["Finland", 57], ["Brazil", 110], ["Spain", 154], ["Canada", 191], ["European Union", 210],
+      ["United Kingdom", 217], ["Netherlands", 254], ["Ireland", 257], ["Germany", 330],
+      ["United States", 384], ["South Korea", 417], ["World", 458], ["UAE (2024)", 468],
+      ["Japan", 477], ["Singapore", 497], ["Australia", 525], ["China", 525],
+      ["Malaysia", 602], ["India", 670], ["Saudi Arabia (2024)", 692]
+    ]
+  },
+  "sources": {
+    "g-report": ["Google 2026 Environmental Report", "https://sustainability.google/google-2026-environmental-report/"],
+    "g-sp": ["S&P Global: Google's search for power sustainability, Sept 2026", "https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/googles-search-for-power-sustainability-is-yielding-results-but-ai-slows-progress"],
+    "g-axios": ["Axios: Google's AI boom sends emissions, power use soaring, 30 June 2026", "https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use"],
+    "g-paperjam": ["Paperjam: Google's electricity consumption rose by 37% in 2025", "https://en.paperjam.lu/article/googles-electricity-consumption-rose-by-37-in-2025"],
+    "g-trellis": ["Trellis: Google's AI expansion weighs heavily on climate goals", "https://trellis.net/article/googles-ai-expansion-weighs-heavily-on-climate-goals/"],
+    "g-infer": ["Google Cloud: Measuring the environmental impact of AI inference", "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"],
+    "g-dck": ["Data Center Knowledge: Google says AI growth is outrunning grid decarbonization", "https://datacenterknowledge.com/sustainability/google-says-ai-is-outrunning-grid-decarbonization"],
+    "ms-fact": ["Microsoft 2026 Environmental Data Fact Sheet (FY25)", "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"],
+    "ms-eff": ["Microsoft Datacenters: efficiency (PUE and WUE)", "https://datacenters.microsoft.com/sustainability/efficiency/"],
+    "ms-blog": ["Microsoft: Responsibly building the AI future, 9 July 2026", "https://blogs.microsoft.com/on-the-issues/2026/07/09/responsibly-building-the-ai-future/"],
+    "ms-axios": ["Axios: Microsoft's AI boom collides with its climate goals, 9 July 2026", "https://axios.com/2026/07/09/microsoft-ai-data-centers-climate-goals"],
+    "amz-report": ["2025 Amazon Sustainability Report", "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf"],
+    "amz-aws": ["Amazon: 2025 AWS summary", "https://sustainability.aboutamazon.com/2025-aws-summary.pdf"],
+    "amz-dcd": ["DCD: Amazon's carbon emissions grow by 16 percent in 2025", "https://www.datacenterdynamics.com/en/news/amazons-carbon-emissions-grow-by-16-percent-in-2025-on-the-back-of-record-data-center-capacity-additions/"],
+    "amz-sp": ["S&P Global: Amazon delivers on green commitments but emissions rise, Sept 2026", "https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/amazon-delivers-on-green-commitments-but-emissions-rise-amid-the-ai-boom"],
+    "amz-techradar": ["TechRadar: Amazon used more energy than New Zealand in 2025", "https://techradar.com/pro/amazon-reveals-it-used-more-energy-than-new-zealand-in-2025-as-its-carbon-footprint-rises-16-percent"],
+    "oai-altman": ["DCD: Sam Altman: ChatGPT queries consume 0.34 Wh and 0.000085 gallons of water", "https://www.datacenterdynamics.com/en/news/sam-altman-chatgpt-queries-consume-034-watt-hours-of-electricity-and-0000085-gallons-of-water/"],
+    "oai-epoch": ["Epoch AI: OpenAI Stargate, where the US sites stand, April 2026", "https://epoch.ai/blog/openai-stargate-where-the-us-sites-stand"],
+    "oai-epoch-pub": ["Epoch AI: OpenAI Stargate, where the US sites stand (publication page)", "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand"],
+    "oai-ctv": ["CTV/AP: OpenAI and Oracle show off Stargate data centre in Texas", "https://www.ctvnews.ca/sci-tech/article/openai-and-oracle-show-off-stargate-ai-data-centre-in-texas-and-plan-five-more-elsewhere/"],
+    "oai-norway": ["Nscale: Stargate Norway", "https://www.nscale.com/blog/stargate-norway-laying-the-foundation-for-the-future-of-ai"],
+    "oai-community": ["OpenAI: Stargate Community", "https://openai.com/index/stargate-community/"],
+    "ant-fortune": ["Fortune: AI giants are quiet on climate, 12 Aug 2026", "https://fortune.com/2026/08/12/ai-giants-are-quiet-on-climate-in-sign-of-post-esg-wall-street/"],
+    "ant-greenme": ["GreenMe: Anthropic's AI future runs through gas and coal (Better Data Center Project analysis)", "https://www.greenme.it/?p=1504032"],
+    "ant-fastco": ["Fast Company: coverage of the Better Data Center Project analysis of Anthropic", "https://www.fastcompany.com/91492080"],
+    "ant-50b": ["Anthropic: $50 billion in American AI infrastructure, 12 Nov 2025", "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"],
+    "ant-ms": ["Anthropic: Microsoft, NVIDIA and Anthropic partnerships, 18 Nov 2025", "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships"],
+    "ant-register": ["The Register: Anthropic promises its datacenters won't drive up your utility bill, 12 Feb 2026", "https://www.theregister.com/2026/02/12/anthropic_power_promises/"],
+    "xai-miss": ["Mississippi Today: xAI permit approved in Southaven, 10 March 2026", "https://mississippitoday.org/2026/03/10/xai-permit-approved-southaven/"],
+    "xai-een": ["E&E News: xAI gets air permit for unauthorized gas turbines", "https://www.eenews.net/articles/xai-gets-air-permit-for-unauthorized-gas-turbines/"],
+    "xai-updates": ["xAI: Memphis updates", "https://x.ai/memphis/updates"],
+    "xai-giz": ["Gizmodo: SpaceX agrees to remove temporary gas turbines at Colossus by 2027", "https://gizmodo.com/spacex-agrees-to-remove-temporary-gas-turbines-at-colossus-data-center-by-2027-2000709000"],
+    "xai-tva": ["WSMV: Colossus 2 connects to the TVA grid, 30 Nov 2026", "https://www.wsmv.com/2026/11/30/elon-musks-mega-data-center-west-tennessee-connects-tva-power-grid/"],
+    "meta-aj": ["Al Jazeera: Meta rethinks 2030 climate goals, 20 Nov 2026", "https://aljazeera.com/news/2026/11/20/meta-rethinks-2030-climate-goals-as-ai-data-centres-drive-emissions-up"],
+    "meta-esgdive": ["ESG Dive: Meta rethinks 2030 net-zero goal", "https://www.esgdive.com/news/meta-rethinks-2030-net-zero-goal-as-data-center-carbon-footprint-climbs/876305/"],
+    "meta-tnw": ["TNW: Meta rethinks its 2030 net zero goal as emissions jump 45%", "https://thenextweb.com/news/meta-net-zero-2030-emissions-45-percent-ai-data-centres"],
+    "meta-techradar": ["TechRadar: Meta set to rethink its 2030 goal", "https://techradar.com/pro/the-path-forward-is-complex-meta-set-to-rethink-its-2030-goal-to-go-net-zero-as-ai-data-center-demands-continue-to-rise"],
+    "meta-esgnews": ["ESG News: Meta 2026 sustainability report review", "https://esgnews.com/meta-2026-sustainability-report-review/"],
+    "meta-index": ["Meta: 2025 Environmental Data Index", "https://sustainability.atmeta.com/asset/2025-environmental-data-index"],
+    "mistral-lca": ["Mistral AI: Our contribution to a global environmental standard for AI", "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai"],
+    "oracle-clean": ["Oracle: Clean Cloud OCI data sheet", "https://oracle.com/a/ocom/docs/corporate/citizenship/clean-cloud-oci.pdf"],
+    "oracle-green": ["Oracle Cloud sustainability", "https://www.oracle.com/nl/sustainability/green-cloud/"],
+    "oracle-wind": ["Oracle: more than 1.7 GW of carbon-free electricity in Texas, 2026", "https://www.oracle.com/uk/news/announcement/oracle-invests-in-more-than-1.7-gw-of-carbon-free-electricity-to-support-ai-growth-and-strengthen-the-texas-grid-2026-08-15/"],
+    "cw-computing": ["Computing: The AI cloud boom, who's counting the cost?", "https://www.computing.co.uk/research/2026/ai-cloud-boom-who-is-counting-the-cost"],
+    "cw-conapto": ["CoreWeave: partnership with Conapto in Sweden", "https://coreweave.com/news/coreweave-partners-with-conapto-to-expand-ai-cloud-capacity-in-sweden-powered-by-renewable-energy"],
+    "neo-mirage": ["Computing: The sustainability mirage at the heart of neocloud", "https://www.computing.co.uk/research/2026/sustainability-mirage-heart-of-neocloud"],
+    "crusoe-dcd": ["DCD: Crusoe secures 4.5 GW of natural gas for AI data centers", "https://www.datacenterdynamics.com/en/news/crusoe-secures-45gw-of-natural-gas-for-ai-data-centers-report"],
+    "crusoe-impact": ["Crusoe: 2025 Impact Report", "https://www.crusoe.ai/resources/blog/crusoes-2025-impact-report"],
+    "crusoe-contrary": ["Contrary Research: Crusoe", "https://research.contrary.com/report/crusoe"],
+    "nebius-report": ["Nebius: 2025 Sustainability Report announcement", "https://nebius.com/newsroom/nebius-publishes-2025-sustainability-report-outlining-blueprint-for-scaling-responsibly"],
+    "nebius-dcd": ["DCD: Nebius reports 32x emissions jump in a year", "https://datacenterdynamics.com/en/news/nebius-reports-32x-emissions-jump-in-a-year-on-back-of-data-center-growth/"],
+    "nscale-infra": ["Nscale: data centres", "https://nscale.com/ai-infrastructure"],
+    "nscale-measured": ["Measured AI: Neoclouds, AI's middle layer", "https://measuredai.substack.com/p/neoclouds-ai-middle-layer"],
+    "lambda-ecl": ["HPCwire: Lambda and ECL bring hydrogen-powered GB300 systems online", "https://www.hpcwire.com/aiwire/2025/09/24/lambda-and-ecl-bring-1st-hydrogen-powered-nvidia-gb300-nvl72-systems-online/"],
+    "lambda-sacra": ["Sacra: Lambda", "https://sacra.com/c/lambda-labs/"],
+    "together-sacra": ["Sacra: Together AI shifts to owned data centers", "https://sacra.com/chat/h/2c152083-838f-4ca5-8b03-b096ca0db271/"],
+    "groq-paper": ["HackerNoon: Groq's deterministic architecture, citing Groq's energy study", "https://hackernoon.com/groqs-deterministic-architecture-is-rewriting-the-physics-of-ai-inference"],
+    "groq-helsinki": ["Groq: European data center footprint in Helsinki", "https://groq.com/news/groq-launches-european-data-center-footprint-in-helsinki-finland"],
+    "cerebras-dc": ["Cerebras: six new AI datacenters", "https://www.cerebras.ai/press-release/cerebras-announces-six-new-ai-datacenters-across-north-america-and-europe-to-deliver-industry-s"],
+    "cerebras-uic": ["UIC: energy efficiency of LLM inference hardware", "https://www.evl.uic.edu/documents/energyefficiencyllm.pdf"],
+    "scw-calc": ["Scaleway: Environmental Footprint Calculator", "https://www.scaleway.com/en/environmental-footprint-calculator/"],
+    "scw-inf": ["Scaleway docs: Managed Inference environmental footprint", "https://www.scaleway.com/en/docs/environmental-footprint/additional-content/managed-inference-env-footprint/"],
+    "ovh-tracker": ["ITPro: OVHcloud environmental impact tracker", "https://www.itpro.com/uk/cloud/cloud-computing/ovhcloud-just-launched-a-new-environmental-impact-tracker-so-enterprises-can-keep-tabs-on-their-cloud-footprint"],
+    "cf-inv": ["Cloudflare 2024 Emissions Inventory", "https://cf-assets.www.cloudflare.com/slt3lc6tev37/2lg914L21Lyfpcya6weavX/1f239ca65b697e5b3b1ce89bb7141c41/Cloudflare_2024_Emissions_Inventory.pdf"],
+    "cf-blog": ["Cloudflare: 100% renewable and zeroing out emissions", "https://blog.cloudflare.com/cloudflare-committed-to-building-a-greener-internet/"],
+    "ali-esg": ["Alibaba Group: green cloud computing", "https://www.alibabagroup.com/esg-carbon-neutrality-low-carbon-cloud"],
+    "ali-cop": ["Alibaba Cloud: Antalya AI Pledge at COP31", "https://www.alibabacloud.com/blog/alibaba-joins-antalya-ai-pledge-at-cop31-to-support-sustainable-ai_603822"],
+    "hungry": ["Jegham et al.: How Hungry is AI? arXiv 2505.09598", "https://arxiv.org/abs/2505.09598"],
+    "hf-energy": ["Hugging Face: AI Energy Score", "https://huggingface.github.io/AIEnergyScore"],
+    "hf-reason": ["SingularityHub: reasoning models use 100x more energy, Dec 2025", "https://singularityhub.com/2025/12/15/hugging-face-says-ai-models-with-reasoning-use-100x-more-energy-than-those-without/"],
+    "owid": ["Our World in Data / Ember: carbon intensity of electricity", "https://ourworldindata.org/grapher/carbon-intensity-electricity"],
+    "iea": ["IEA: data centre electricity use surged in 2025", "https://iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions"],
+    "arxiv-account": ["arXiv 2606.10660: carbon accounting for AI inference", "https://arxiv.org/html/2606.10660"]
+  }
+}
