@@ -26,21 +26,42 @@ task DocumentGreenferenceKb {
     - [ ] A decision record for the operator's steer: research and distribution first, no building.
     - [ ] Every source link from the two market answers is kept, plus the details from the raw searches that the answers left out.
     - [ ] Committed (signed) and pushed.
-  """
+
+    ## Report from seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD
+
+    Six KB records (project note, provider grading, price-and-frontier, market scan, distribution, decision d11) written from the full session log and raw search results, committed signed and pushed to github.com/bboxy450/greenference. No site change.
+
+    ```json
+    {
+      "op_id": "01MA2S97Y0T8XP61CTNRDQ9GFY",
+      "commit": "2d9ac4028314a4c59d78227463e92cc2041ac1e2",
+      "report": "[[reports/2026-12-17-document-greenference-kb.den]]",
+      "verify_result": {
+        "command": "ls .bboxy/notes/greenference.md .bboxy/research/provider-greenness.md .bboxy/research/price-and-frontier.md .bboxy/research/green-inference-market.md .bboxy/research/distribution.md",
+        "exit_code": 0,
+        "evidence": []
+      }
+    }
+    ```
+    """
 
   managed {
     assignee = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
     authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"kIhqPDrD5ayw8heK2DKgRypKKQE4YvPRwj12cOqp6go=\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\"}"
+    closed = json"{\"by\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"op_id\":\"01MA2S9DMWP2P5QNA7G3A5F64H\"}"
     created = json"\"2026-12-17T19:54:16.058Z\""
     created_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
     delegated_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
     id = json"\"01MA2S3MFE1TB113RAVP252EHM\""
     number = json"5"
+    report = json"{\"commit\":\"2d9ac4028314a4c59d78227463e92cc2041ac1e2\",\"op_id\":\"01MA2S97Y0T8XP61CTNRDQ9GFY\",\"produced_by\":{\"class\":\"oracle\",\"harness\":\"bboxy450-harness\",\"role\":\"solo\"},\"report\":\"[[reports/2026-12-17-document-greenference-kb.den]]\",\"reported_by\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"summary\":\"Six KB records (project note, provider grading, price-and-frontier, market scan, distribution, decision d11) written from the full session log and raw search results, committed signed and pushed to github.com/bboxy450/greenference. No site change.\",\"verify_revision\":0}"
     role = json"\"solo\""
-    status = Claimed
+    status = Done
     swarm = json"\"01M9XJPZ0NSRF63JKNY9XMRXJD\""
-    updated = json"\"2026-12-17T19:54:16.324Z\""
+    updated = json"\"2026-12-17T19:57:25.633Z\""
     updated_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
-    provenance = json"{\"digest\":\"sha256:226c4763f33107a81719d7ebe448c309c4351d26f909c886be698fdd3e5b8a65\",\"frontmatter_digest\":\"sha256:dd9cd756aa077830d22911a7a48fb4fe9a15955c9dbe53beffcd460c7e5d6cbc\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"sig\":\"foGW6HWZcDjFrdrct+Cbz8XhSJ6iFjvdYY7kMQuCVah2vGbZ/4GPR6UsS4/Y1U1BQDI8vAizty/Q3niXNpg8BA==\",\"log\":\"bboxy://activity/index-eb62d7c7d70db74d346f4841e7cfb10f92a1ccdcbc588c0f84a602df1a2c4696/26\",\"event\":{\"id\":\"01MA2S3MW42NP4M919Y2W4MDHX\",\"sequence\":26,\"hash\":\"377d7178b286b72b4e40d89fd07e73cf0a69b36f25bbc5d7b01351f554d93033\"}}"
+    verify_result = json"{\"command\":\"ls .bboxy/notes/greenference.md .bboxy/research/provider-greenness.md .bboxy/research/price-and-frontier.md .bboxy/research/green-inference-market.md .bboxy/research/distribution.md\",\"evidence\":[],\"exit_code\":0}"
+    provenance = json"{\"digest\":\"sha256:8ab9c6a107946613182959eccdd9eec6b1c0c174b5dbc28ec740fd94017849d8\",\"frontmatter_digest\":\"sha256:d0d154222639059b381eb60258e98baa75d47ea799d36f2fe95c983d5d95d8d2\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"sig\":\"rNo7B7dhurvpio/pcc3o+nkNtfok5HV1P3L0bQo/XRdz7TSMfR4skDUgJmAoHw/Jh+zMZ5sJzAgTvG/b9bRhAA==\",\"log\":\"bboxy://activity/index-eb62d7c7d70db74d346f4841e7cfb10f92a1ccdcbc588c0f84a602df1a2c4696/55\",\"event\":{\"id\":\"01MA2S9DR2THAZ0ZX10TKS60EJ\",\"sequence\":55,\"hash\":\"b4cfd526c75a5cdb0404c94838382b56467dfe446ce2535ca7ce25aa156a2175\"}}"
+    body_tail = json"\"\\n\""
   }
 }
