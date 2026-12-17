@@ -1,0 +1,34 @@
+module decisions.`d11-research-not-build`
+
+decision D11ResearchNotBuild {
+  title "Research and distribution first; do not build a green proxy"
+  body """
+    # Research and distribution first; do not build a green proxy
+
+    Decided by the operator, 2026-12-16.
+
+    **Context.** Asked whether there is a market for a green inference proxy, the first answer ([[research/green-inference-market]]) found demand and an empty router slot, then recommended building the smallest version and asked which audience to build for.
+
+    **Alternatives.** (a) Build a prototype proxy to test whether anyone pays. (b) Keep researching: find how a green inference offer reaches people and what it integrates into, and let "what to build" follow from that.
+
+    **Choice.** (b).
+
+    **Reason, in the operator's words.** "I don't want you to build. You are doing research and thinking." "There's no point building it. Code is free. Distribution is ... what we want to figure out. What is the distribution? How we integrate?" There are already a great many pointless projects and proxies.
+
+    **The rule.** On a market or product question in this project, answer with research and thinking, led by distribution: who already owns the audience, which channels have evidence of working, what to integrate into. Do not end with an offer to build. Build only when asked.
+
+    **Effect.** The prototype recommendation is withdrawn. The work moved to [[research/distribution]], whose current read is that greenference's asset is the independent grading and the play is to be the rating others embed. Which channel to pursue first is still open.
+    """
+
+  managed {
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"kIhqPDrD5ayw8heK2DKgRypKKQE4YvPRwj12cOqp6go=\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\"}"
+    created = json"\"2026-12-17T19:56:43.951Z\""
+    created_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    id = json"\"01MA2S84YE6RVBN4SCS6E6SYCZ\""
+    number = json"11"
+    updated = json"\"2026-12-17T19:56:43.951Z\""
+    updated_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    provenance = json"{\"digest\":\"sha256:9aafe7cfcb5366e9a25c4893d41159cea9c6ca1bb066b8d596983f5afb84ed27\",\"frontmatter_digest\":\"sha256:afc6ad01b015a1408cf049983022d753fb161f42f1815fd4d3f5dd9097f15b5e\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"sig\":\"+cAbOdpCy4atMDI3mYWPZ3kzTrW2/VWLnZNdJE7UcZF7ttmDL0JcxmJeB3koB5em1H3JEt7QCmJL7XnBdK2aCw==\",\"log\":\"bboxy://activity/index-eb62d7c7d70db74d346f4841e7cfb10f92a1ccdcbc588c0f84a602df1a2c4696/38\",\"event\":{\"id\":\"01MA2S851FD3C2VP8WCN0KGZAC\",\"sequence\":38,\"hash\":\"759f894e4e2e3e8f24768998b8e79ec659d90d5fff174097f6efd35d3c1b0a6c\"}}"
+    body_tail = json"\"\\n\""
+  }
+}

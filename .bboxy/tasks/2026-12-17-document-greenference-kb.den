@@ -1,0 +1,46 @@
+module tasks.`2026-12-17-document-greenference-kb`
+
+task DocumentGreenferenceKb {
+  title "Document the whole greenference project and its thinking in the .bboxy knowledge base, and push it to GitHub"
+  verify $ ls .bboxy/notes/greenference.md .bboxy/research/provider-greenness.md .bboxy/research/price-and-frontier.md .bboxy/research/green-inference-market.md .bboxy/research/distribution.md
+  paths ".bboxy/**"
+  brief """
+    # Document greenference in the knowledge base
+
+    Operator, 2026-12-17, three messages in one turn: "document everything in .bboxy kb here", "make sure none of our thinking is lost", "push to github".
+
+    ## Outcome
+
+    Everything from the session of 15 to 17 December 2026 is a record in `.bboxy/`: what was asked, what was built, what was found, every judgement call and its reason, the market and distribution research with its raw findings, the operator's steer, and every open question. The records are committed and pushed to github.com/bboxy450/greenference.
+
+    ## Scope
+
+    - Records only, under `.bboxy/`. No change to `site/`, `check.py` or the deployed page.
+    - The research in `site/data.json` stays where it is; records point to it and do not copy the 79 sources.
+    - No new research. Unverified items are recorded as unverified.
+
+    ## Acceptance
+
+    - [ ] A project note: requests in order, what each produced, design choices with reasons, how to check and deploy.
+    - [ ] Research records: provider grading, price and frontier charts, the green inference market, distribution.
+    - [ ] A decision record for the operator's steer: research and distribution first, no building.
+    - [ ] Every source link from the two market answers is kept, plus the details from the raw searches that the answers left out.
+    - [ ] Committed (signed) and pushed.
+  """
+
+  managed {
+    assignee = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    authorship = json"{\"kind\":\"seat\",\"process_generation\":\"3\",\"public_key\":\"kIhqPDrD5ayw8heK2DKgRypKKQE4YvPRwj12cOqp6go=\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\"}"
+    created = json"\"2026-12-17T19:54:16.058Z\""
+    created_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    delegated_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    id = json"\"01MA2S3MFE1TB113RAVP252EHM\""
+    number = json"5"
+    role = json"\"solo\""
+    status = Claimed
+    swarm = json"\"01M9XJPZ0NSRF63JKNY9XMRXJD\""
+    updated = json"\"2026-12-17T19:54:16.324Z\""
+    updated_by = json"\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\""
+    provenance = json"{\"digest\":\"sha256:226c4763f33107a81719d7ebe448c309c4351d26f909c886be698fdd3e5b8a65\",\"frontmatter_digest\":\"sha256:dd9cd756aa077830d22911a7a48fb4fe9a15955c9dbe53beffcd460c7e5d6cbc\",\"signer\":\"seat:01M9XJRNP1DBMP4ZEVAZQ8EVTD\",\"sig\":\"foGW6HWZcDjFrdrct+Cbz8XhSJ6iFjvdYY7kMQuCVah2vGbZ/4GPR6UsS4/Y1U1BQDI8vAizty/Q3niXNpg8BA==\",\"log\":\"bboxy://activity/index-eb62d7c7d70db74d346f4841e7cfb10f92a1ccdcbc588c0f84a602df1a2c4696/26\",\"event\":{\"id\":\"01MA2S3MW42NP4M919Y2W4MDHX\",\"sequence\":26,\"hash\":\"377d7178b286b72b4e40d89fd07e73cf0a69b36f25bbc5d7b01351f554d93033\"}}"
+  }
+}
